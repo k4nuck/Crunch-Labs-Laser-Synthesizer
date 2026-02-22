@@ -1,6 +1,6 @@
 PORT ?= /dev/ttyUSB0
 FQBN ?= arduino:avr:nano
-SKETCH := sketches/Laser_Synthesizer
+SKETCH := sketches/Laser_Synthesizer_Custom
 
 MONITOR_CMD := CrunchLabs-Monitor
 MONITOR_FALLBACK := picocom -b 9600 $(PORT)

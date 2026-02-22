@@ -37,8 +37,8 @@ sudo apt update && sudo apt install -y picocom
 Crunch-Labs-Laser-Synthesizer/
   README.md
   sketches/
-    Laser_Synthesizer/
-      Laser_Synthesizer.ino
+    Laser_Synthesizer_Custom/
+      Laser_Synthesizer_Custom.ino
 ```
 - Arduino expects the folder and `.ino` file names to match.
 
@@ -47,15 +47,15 @@ From the repo root:
 
 ```bash
 # Compile (Arduino Nano, new bootloader)
-arduino-cli compile --fqbn arduino:avr:nano sketches/Laser_Synthesizer
+arduino-cli compile --fqbn arduino:avr:nano sketches/Laser_Synthesizer_Custom
 
 # Upload (adjust port if not /dev/ttyUSB0)
-arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:nano sketches/Laser_Synthesizer
+arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:nano sketches/Laser_Synthesizer_Custom
 ```
 
 If you see sync errors, try the old bootloader variant:
 ```bash
-arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:nano:cpu=atmega328old sketches/Laser_Synthesizer
+arduino-cli upload -p /dev/ttyUSB0 --fqbn arduino:avr:nano:cpu=atmega328old sketches/Laser_Synthesizer_Custom
 ```
 
 ### Quick Serial Port Check
