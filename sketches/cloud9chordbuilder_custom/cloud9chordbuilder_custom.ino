@@ -307,9 +307,16 @@ void readInputs() {
     axis = !axis;
   }
   // Use Mozzi's optimized ADC for faster potentiometer readings
-  botPot = mozziAnalogRead<10>(POT_PIN1);  // bottom knob, controls Wave selection by default (analog pin 5)
-  midPot = mozziAnalogRead<10>(POT_PIN2);  // middle knob, sets root note by default (analog pin 5)
-  hiPot = mozziAnalogRead<10>(POT_PIN3);  // top knob, controls gain by default (analog pin 5)
+#ifdef __INTELLISENSE__
+  // IntelliSense workaround for Mozzi template overload confusion
+  botPot = 0;
+  midPot = 0;
+  hiPot = 0;
+#else
+  botPot = (uint16_t)mozziAnalogRead<10>((uint8_t)POT_PIN1);  // bottom knob, controls Wave selection by default (analog pin 5)
+  midPot = (uint16_t)mozziAnalogRead<10>((uint8_t)POT_PIN2);  // middle knob, sets root note by default (analog pin 5)
+  hiPot = (uint16_t)mozziAnalogRead<10>((uint8_t)POT_PIN3);  // top knob, controls gain by default (analog pin 5)
+#endif
 
   prox = digitalRead(PROX_PIN); // Read proximity sensor - used for direct volume control or LFO timing (digital pin 6)
 
@@ -517,7 +524,11 @@ int ycoor(){
   pinMode(7,INPUT);
   digitalWrite(A1,HIGH);
   digitalWrite(8,LOW);
-  return mozziAnalogRead<10>(A0);
+#ifdef __INTELLISENSE__
+  return 0;  // IntelliSense workaround
+#else
+  return (uint16_t)mozziAnalogRead<10>((uint8_t)A0);
+#endif
 }
 
 /**
@@ -539,7 +550,11 @@ int xcoor(){
   pinMode(8,INPUT);
   digitalWrite(A0,LOW);
   digitalWrite(7,HIGH);
-  return mozziAnalogRead<10>(A1);
+#ifdef __INTELLISENSE__
+  return 0;  // IntelliSense workaround
+#else
+  return (uint16_t)mozziAnalogRead<10>((uint8_t)A1);
+#endif
 }
 
 //////////////////////////////////////////////////
